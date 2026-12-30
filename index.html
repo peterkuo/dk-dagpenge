@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="da" data-region="DK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Dansk A-kasse Dagpenge-beregner (STAR 2026): beregn almindelig maks-sats (22.041 kr./md), beskæftigelsestillæg (+4.157 kr. til 26.198 kr./md i 3 mdr.), indkomstkrav (286.632 / 573.264 kr.) og supplerende dagpenge (14,8-timers regel) offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A-kasse Dagpenge & Beskæftigelsestillæg (STAR 2026)">
+  <meta property="og:description" content="100 % lokal dansk dagpengeberegner (2026): 90 % efter 8 % AM-bidrag, 22.041 / 26.198 kr./md, 3.848 timers kvote og supplerende dagpenge med 14,8-timers mindsteudbetaling.">
+  <title>A-kasse Dagpenge &amp; Tillæg</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="DK">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><path d="M8 5V3.5A1.5 1.5 0 0 1 9.5 2h5A1.5 1.5 0 0 1 16 3.5V5"/><path d="M3 11h18"/><path d="M9 15h6"/></svg>
+          <strong id="appTitle" data-text="appTitle">A-kasse Dagpenge &amp; Tillæg</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">DK · STAR 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Fortryd" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Gendan" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hjælp &amp; indstillinger" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Årlig opdateringsdato for STAR-satser (1. jan. 2027) er nået. Kontrollér gældende 2027-dagpengesatser på borger.dk.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Gemte indstillinger havde et nyere eller ulæseligt format. Sikre standardværdier er indlæst.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Nulstil gemte data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Uventet fejl. Nulstil indtastninger eller genindlæs siden.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Nulstil</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span class="label" data-text="heroLabel">Estimeret månedlig dagpenge (første 481 t, før skat)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Berettiget · Maks + tillæg</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroBenefitOut" dir="ltr">26.198 kr. / md</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Samlet 144.717 kr. over 6 md · Første 481 t: 26.198 kr./md (163,40 kr./t) · Efter 481 t: 22.041 kr./md (137,47 kr./t)</span>
+        </div>
+
+        <div class="compare-bars">
+          <div class="bar-row">
+            <span id="barTier1Label" class="bar-label" data-text="barTier1Label">Første 481 t (tillæg)</span>
+            <div class="bar-track"><span id="barTier1Fill" class="bar-fill is-winner" style="width:100%"></span></div>
+            <strong id="barTier1Val" class="bar-val num accent-text" dir="ltr">26.198 kr.</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barOrdLabel">Efter 481 t (almindelig)</span>
+            <div class="bar-track"><span id="barOrdFill" class="bar-fill" style="width:84.1%"></span></div>
+            <strong id="barOrdVal" class="bar-val num" dir="ltr">22.041 kr.</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barMaxTillagLabel">2026 maks + tillæg</span>
+            <div class="bar-track"><span id="barMaxTillagFill" class="bar-fill" style="width:100%"></span></div>
+            <strong id="barMaxTillagVal" class="bar-val num" dir="ltr">26.198 kr.</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barMaxStdLabel">2026 almindelig maks</span>
+            <div class="bar-track"><span id="barMaxStdFill" class="bar-fill" style="width:84.1%"></span></div>
+            <strong id="barMaxStdVal" class="bar-val num" dir="ltr">22.041 kr.</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTotalLabel">Samlet dagpenge (før skat)</span>
+            <strong id="totalOut" class="num accent-text" dir="ltr">144.717 kr.</strong>
+            <small id="totalSub" class="cell-sub num">6 md · Gns. 24.120 kr./md · 961,98 timer af 3.848 t kvote</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTillagLabel">Beskæftigelsestillæg (481 t)</span>
+            <strong id="tillagOut" class="num accent-text" dir="ltr">+12.471 kr.</strong>
+            <small id="tillagSub" class="cell-sub num">+4.157 kr./md i første 481 t · Samlet ekstra: 12.471 kr. før skat</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiSupplerendeLabel">Supplerende timer / måned</span>
+            <strong id="supplerendeOut" class="num" dir="ltr">160,33 t / md</strong>
+            <small id="supplerendeSub" class="cell-sub num">Fuld ledighed (160,33 t/md) · Mindsteudbetaling: 14,80 t/md</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTaxLabel">Skat &amp; 2-årig dagpengekvote</span>
+            <strong id="taxOut" class="num" data-text="kpiTaxTitle">A-skat · 0 % AM-bidrag</strong>
+            <small id="taxSub" class="cell-sub" data-text="kpiTaxSub">Skattepligtig A-indkomst (intet AM-bidrag) · 3.848 t inden for 3 år</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner" data-tone="ok">Du opfylder kravene til beskæftigelsestillæg (≥4 års A-kasse og ≥573.264 kr. på 3 år): 26.198 kr./md i de første 3 måneder (481 t) og 22.041 kr./md derefter. Over 6 måneder giver tillægget +12.471 kr. ekstra før skat.</p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field preset-field">
+          <span class="label" data-text="presetSectionLabel">Hurtige scenarier (STAR 2026 · fuldtidsforsikret)</span>
+          <div class="preset-grid-4" role="group">
+            <button id="presetMaxTillagBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetMaxTillag">Maks + tillæg · 35.000 kr.</button>
+            <button id="presetStdCapBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetStdCap">Almindelig maks · 28.000 kr.</button>
+            <button id="presetSupplerendeBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetSupplerende">Supplerende · 80 t/md</button>
+            <button id="presetMinRuleBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetMinRule">Under 14,8 t · 146 t/md</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head-inline">
+            <label for="grossMonthlyInput" class="label" data-text="grossMonthlyLabel">Tidligere bruttomånedsløn inkl. AM-bidrag (kr./md)</label>
+            <button id="setCapBtn" type="button" class="mini-action-btn" data-text="setCapBtn">= 31.640 kr. (maks tillæg)</button>
+          </div>
+          <div class="stepper">
+            <button id="grossMonthlyDown" type="button" aria-label="-1000 DKK">−1000</button>
+            <input size="1" id="grossMonthlyInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="500000.00" value="35000.00" dir="ltr">
+            <button id="grossMonthlyUp" type="button" aria-label="+1000 DKK">+1000</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="income3yInput" class="label" data-text="income3yLabel">Medregnet 3-års arbejdsindkomst (kr.)</label>
+          <div class="stepper">
+            <button id="income3yDown" type="button" aria-label="-50000 DKK">−50k</button>
+            <input size="1" id="income3yInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="5000000.00" value="600000.00" dir="ltr">
+            <button id="income3yUp" type="button" aria-label="+50000 DKK">+50k</button>
+          </div>
+        </div>
+
+        <div class="two-col-fields">
+          <div class="field">
+            <label for="membershipInput" class="label" data-text="membershipLabel">Uafbrudt A-kasse-medlemskab (år)</label>
+            <div class="stepper">
+              <button id="membershipDown" type="button" aria-label="-1 year">−1</button>
+              <input size="1" id="membershipInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="50" value="5" dir="ltr">
+              <button id="membershipUp" type="button" aria-label="+1 year">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="plannedMonthsInput" class="label" data-text="plannedMonthsLabel">Planlagt ledighed (1–24 mdr.)</label>
+            <div class="stepper">
+              <button id="monthsDown" type="button" aria-label="-1 month">−1</button>
+              <input size="1" id="plannedMonthsInput" type="text" inputmode="numeric" autocomplete="off" data-min="1" data-max="24" value="6" dir="ltr">
+              <button id="monthsUp" type="button" aria-label="+1 month">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="workedHoursInput" class="label" data-text="workedHoursLabel">Deltidsarbejde pr. måned (timer, 0–160,33)</label>
+          <div class="stepper">
+            <button id="workedHoursDown" type="button" aria-label="-10 hours">−10</button>
+            <input size="1" id="workedHoursInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="160.33" value="0.00" dir="ltr">
+            <button id="workedHoursUp" type="button" aria-label="+10 hours">+10</button>
+          </div>
+        </div>
+
+        <small class="field-hint" data-text="incomeHint">Indkomstkrav 2026: ≥286.632 kr. (maks. 23.886 kr./md) · Tillæg: ≥573.264 kr. &amp; ≥4 års A-kasse</small>
+
+        <button id="availableBtn" type="button" class="toggle-gate-btn" aria-pressed="true">
+          <span class="toggle-check" aria-hidden="true">✓</span>
+          <span data-text="availableLabel">Tilmeldt Jobnet, aktivt jobsøgende og til rådighed for fuldtidsarbejde</span>
+        </button>
+      </section>
+
+      <section class="card actions-card">
+        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Eksakt BigInt-øre &amp; 160,33 t/md · 90 % efter 8 % AM · Maks 22.041 / 26.198 kr. · Mindsteudbetaling 14,80 t · 30/104 uger</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Aktivt regelsæt:</span>
+          <code id="traceRuleVal">dk-dagpenge-2026</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">Medtag min løn, indkomst, timer &amp; #-link ved deling</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Del</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Kopiér</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Udskriv</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Nulstil</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Markér og kopiér oversigten:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Luk</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort">Vejledende lokal beregning for fuldtidsforsikrede lønmodtagere (STAR 2026). Dagpenge er A-skattepligtige (0 % AM-bidrag); tjek din konkrete sats hos din A-kasse eller på borger.dk.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Hjælp &amp; indstillinger</h2>
+      <button id="close" aria-label="Luk">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Sprog</label>
+      <select id="language" aria-label="Sprog"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Del app-link</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Officielle 2026 STAR-regler for dagpenge &amp; beskæftigelsestillæg</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Supplerende dagpenge, 14,8-timers reglen, kvote &amp; skat</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Forbehold &amp; lokal databehandling</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" hidden data-text="checkUpdate">Tjek for opdateringer og installér</button>
+    <p data-text="browserUpdates">Opdaterer automatisk i browseren. Installerede apps opdateres med knappen ovenfor.</p>
+    <span id="updateStatus" role="status" aria-live="polite"></span>
+    <a id="offline" href="./offline.html" download="dk-dagpenge.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp">Én samlet HTML-fil, der kører 100 % offline i enhver browser.</p>
+    <details id="versions">
+      <summary data-text="pastTitle">Versionshistorik</summary>
+      <div class="current-version"><span data-text="pastCurrent">Aktuel version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint">Tidligere versioner arkiveres på GitHub Pages til verifikation.</p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Vis alle versioner</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p class="install-hint" data-text="installApple">I Safari: tryk Del → Føj til hjemmeskærm.</p>
+    <h3>Android</h3>
+    <p class="install-hint" data-text="installAndroid">I Chrome: tryk menu (⋮) → Installér app eller Føj til startskærm.</p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author">Udviklet af TaiOne · Open source under MIT-licens.</p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Flere apps fra TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=dk-dagpenge&amp;lang=da&amp;v=v001" target="_blank" rel="noopener noreferrer" data-text="feedback">Rapporter fejl / forslag / ønske</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undoBtn">Fortryd</button>
+  </div>
+</body>
+</html>

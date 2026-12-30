@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "丹麥 STAR 2026 A-kasse 失業給付（Dagpenge，最高 22,041 DKK/月）、前 3 個月就業加給（Beskæftigelsestillæg，+4,157 DKK → 26,198 DKK/月）、3 年收入門檻（286,632 / 573,264 DKK）與兼職補充給付（Supplerende Dagpenge，160.33 小時扣減與 14.80 小時最低發放門檻）之桌機雙欄一屏、手機觸控與 A4 列印",
+      "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機直橫向觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "dk-dagpenge-estimate",
+      "name": "輸入先前稅前月薪（DKK）、近 3 年可計入工作收入、A-kasse 連續年資、兼職工時（0–160.33 小時）與預計請領月數，即時計算 2026 丹麥 Dagpenge 資格、前 3 個月 Beskæftigelsestillæg、兼職補充給付與總額",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [360, 740],
+            "sample": [390, 844],
+            "max": [1024, 1366]
+          },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 56px，首屏即見每月 Dagpenge 金額、前 3 個月 vs 第 4 個月起橫條對照與總額，無水平溢位",
+          "fallback": "保留完整數值輸入、加減步進與純文字複製區",
+          "reason": "丹麥受僱者於手機快速核對 2026 A-kasse Dagpenge 資格、Beskæftigelsestillæg 與 14.8 小時門檻"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [740, 360],
+            "sample": [844, 390],
+            "max": [1366, 1024]
+          },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [640, 480],
+            "sample": [1280, 800],
+            "max": [1920, 1080]
+          },
+          "dpr": [1],
+          "minimum": "1280×800 雙欄一屏收盡，支援 UTF-8 CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026 STAR 給付級距、14.80 小時最低發放門檻、30/104 週限制與列印留存"
+        }
+      ]
+    }
+  ]
+}
