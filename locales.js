@@ -160,7 +160,7 @@ const messages = {
     pastUnavailable: 'Versionshistorik er ikke tilgængelig offline.',
     installApple: 'I Safari: tryk Del → Føj til hjemmeskærm.',
     installAndroid: 'I Chrome: tryk menu (⋮) → Installér app eller Føj til startskærm.',
-    author: 'Udviklet af TaiOne · Open source under MIT-licens.',
+    author: "TaiOne lyder som Taiwan. Hvis disse små værktøjer gør din dag lidt lettere, håber jeg, de bringer Taiwan lidt tættere på dit hjerte.",
     moreApps: 'Flere apps fra TaiOne ↗',
     feedback: 'Rapporter fejl / forslag / ønske'
   },
@@ -322,7 +322,7 @@ const messages = {
     pastUnavailable: 'Version history is unavailable offline.',
     installApple: 'In Safari, tap Share → Add to Home Screen.',
     installAndroid: 'In Chrome, tap the menu (⋮) → Install app or Add to Home screen.',
-    author: 'Built by TaiOne · Open source under MIT License.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     moreApps: 'More apps by TaiOne ↗',
     feedback: 'Report issue / suggestion / wish'
   }
