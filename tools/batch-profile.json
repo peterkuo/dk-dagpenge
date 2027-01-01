@@ -52,37 +52,37 @@
     },
     "indkomstkravStdGate": {
       "kind": "boundary",
-      "basis": "DK-DP-BOUNDARY-INDKOMST-286632: 286,631 kr. -> 0 kr. (ineligible); 286,632 kr. -> 22,041 kr./mo; 400,000 kr. -> 22,041 kr./mo",
+      "basis": "DK-DP-2027-BOUNDARY-INDKOMST-294948: 294,947 kr. -> 0 kr. (ineligible); 294,948 kr. -> 22,515 kr./mo; 400,000 kr. -> 22,515 kr./mo",
       "regional": true
     },
     "indkomstkravTillagGate": {
       "kind": "boundary",
-      "basis": "DK-DP-BOUNDARY-TILLAG-573264: 573,263 kr. -> 0 kr. supplement; 573,264 kr. -> +4,157 kr./mo; 600,000 kr. -> +4,157 kr./mo",
+      "basis": "DK-DP-2027-BOUNDARY-TILLAG-589896: 589,895 kr. -> 0 kr. supplement; 589,896 kr. -> +4,246 kr./mo; 600,000 kr. -> +4,246 kr./mo",
       "regional": true
     },
     "membershipStdGate": {
       "kind": "boundary",
-      "basis": "DK-DP-BOUNDARY-MEM-1Y: 0 yrs -> 0 kr.; 1 yr -> 22,041 kr./mo; 3 yrs -> 22,041 kr./mo",
+      "basis": "DK-DP-2027-BOUNDARY-MEM-1Y: 0 yrs -> 0 kr.; 1 yr -> 22,515 kr./mo; 3 yrs -> 22,515 kr./mo",
       "regional": true
     },
     "membershipTillagGate": {
       "kind": "boundary",
-      "basis": "DK-DP-BOUNDARY-MEM-4Y: 3 yrs -> 0 kr. supplement; 4 yrs -> +4,157 kr./mo; 5 yrs -> +4,157 kr./mo",
+      "basis": "DK-DP-2027-BOUNDARY-MEM-4Y: 3 yrs -> 0 kr. supplement; 4 yrs -> +4,246 kr./mo; 5 yrs -> +4,246 kr./mo",
       "regional": true
     },
     "stdCapThreshold": {
       "kind": "boundary",
-      "basis": "DK-DP-BOUNDARY-STD-CAP: 26,618 kr. -> 22,040 kr.; 26,619 kr. -> 22,041 kr. cap; 35,000 kr. -> 22,041 kr. cap",
+      "basis": "DK-DP-2027-BOUNDARY-STD-CAP: 27,191 kr. -> 22,514 kr.; 27,192 kr. -> 22,515 kr. cap; 35,000 kr. -> 22,515 kr. cap",
       "regional": true
     },
     "tillagCapThreshold": {
       "kind": "boundary",
-      "basis": "DK-DP-BOUNDARY-TILLAG-CAP: 31,639 kr. -> 26,197 kr.; 31,640 kr. -> 26,198 kr. cap; 40,000 kr. -> 26,198 kr. cap",
+      "basis": "DK-DP-2027-BOUNDARY-TILLAG-CAP: 32,319 kr. -> 26,760 kr.; 32,320 kr. -> 26,761 kr. cap; 40,000 kr. -> 26,761 kr. cap",
       "regional": true
     },
     "minPayout1480Rule": {
       "kind": "boundary",
-      "basis": "DK-DP-BOUNDARY-MIN-14-80H: 145.52 h worked -> 2,420 kr.; 145.53 h (exact 14.80 h left) -> 2,418 kr.; 145.54 h (14.79 h left) -> 0 kr.",
+      "basis": "DK-DP-2027-BOUNDARY-MIN-14-80H: 145.52 h worked -> 2,472 kr.; 145.53 h (exact 14.80 h left) -> 2,470 kr.; 145.54 h (14.79 h left) -> 0 kr.",
       "regional": true
     }
   }

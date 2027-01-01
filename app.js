@@ -213,7 +213,7 @@ if (typeof document !== 'undefined') {
       if (capBtn) {
         const hasUnrelatedDraft = draftKeys.some(k => k !== 'grossMonthlyOre');
         const alreadyCap = !invalidScenarioHashReason && !Object.hasOwn(drafts, 'grossMonthlyOre') &&
-          state.grossMonthlyOre === 3164000;
+          state.grossMonthlyOre === 3232000;
         capBtn.disabled = hasUnrelatedDraft || alreadyCap;
       }
 
@@ -527,14 +527,14 @@ if (typeof document !== 'undefined') {
       return [
         [{ kind: 'text', value: t.csvColItem }, { kind: 'text', value: t.csvColValue }, { kind: 'text', value: t.csvColUnit }],
         [{ kind: 'text', value: 'Prior Gross Monthly Salary' }, { kind: 'validated-number', minor: BigInt(res.grossMonthlyOre), digits: 2 }, { kind: 'text', value: 'DKK/month (incl. AM-bidrag)' }],
-        [{ kind: 'text', value: '3-Year Countable Work Income' }, { kind: 'validated-number', minor: BigInt(res.income3yOre), digits: 2 }, { kind: 'text', value: 'DKK (≥286,632 std; ≥573,264 tillæg)' }],
+        [{ kind: 'text', value: '3-Year Countable Work Income' }, { kind: 'validated-number', minor: BigInt(res.income3yOre), digits: 2 }, { kind: 'text', value: 'DKK (≥294,948 std; ≥589,896 tillæg in 2027)' }],
         [{ kind: 'text', value: 'Uninterrupted A-kasse Membership' }, { kind: 'validated-number', minor: BigInt(res.membershipYears), digits: 0 }, { kind: 'text', value: 'years (≥1 std; ≥4 tillæg)' }],
         [{ kind: 'text', value: 'Part-Time Worked Hours / Month' }, { kind: 'validated-number', minor: BigInt(res.workedHoursHund), digits: 2 }, { kind: 'text', value: 'hours/month (max 145.53 for payout)' }],
         [{ kind: 'text', value: 'Payable Dagpenge Hours / Month' }, { kind: 'validated-number', minor: BigInt(res.payableHoursHund), digits: 2 }, { kind: 'text', value: 'hours/month (160.33 - worked; min 14.80)' }],
         [{ kind: 'text', value: 'Eligible for Dagpenge' }, { kind: 'text', value: res.eligible ? 'true' : 'false' }, { kind: 'text', value: 'boolean' }],
         [{ kind: 'text', value: 'Eligible for Beskæftigelsestillæg' }, { kind: 'text', value: res.tillagEligible ? 'true' : 'false' }, { kind: 'text', value: 'boolean (first 3 mo / 481 h)' }],
-        [{ kind: 'text', value: 'Months 1-3 Payable Rate' }, { kind: 'validated-number', minor: BigInt(res.tier1PayableMonthlyOre), digits: 2 }, { kind: 'text', value: 'DKK/month gross (max 26,198)' }],
-        [{ kind: 'text', value: 'Months 4+ Ordinary Payable Rate' }, { kind: 'validated-number', minor: BigInt(res.ordinaryPayableMonthlyOre), digits: 2 }, { kind: 'text', value: 'DKK/month gross (max 22,041)' }],
+        [{ kind: 'text', value: 'Months 1-3 Payable Rate' }, { kind: 'validated-number', minor: BigInt(res.tier1PayableMonthlyOre), digits: 2 }, { kind: 'text', value: 'DKK/month gross (2027 max 26,761)' }],
+        [{ kind: 'text', value: 'Months 4+ Ordinary Payable Rate' }, { kind: 'validated-number', minor: BigInt(res.ordinaryPayableMonthlyOre), digits: 2 }, { kind: 'text', value: 'DKK/month gross (2027 max 22,515)' }],
         [{ kind: 'text', value: 'Months 1-3 Hourly Rate' }, { kind: 'validated-number', minor: BigInt(res.tier1HourlyOre), digits: 2 }, { kind: 'text', value: 'DKK/hour (160.33 h/mo)' }],
         [{ kind: 'text', value: 'Ordinary Hourly Rate' }, { kind: 'validated-number', minor: BigInt(res.ordinaryHourlyOre), digits: 2 }, { kind: 'text', value: 'DKK/hour (160.33 h/mo)' }],
         [{ kind: 'text', value: 'Payable Months Claimed' }, { kind: 'validated-number', minor: BigInt(res.payableMonths), digits: 0 }, { kind: 'text', value: 'months (max 24 / 3,848 h quota)' }],
@@ -612,9 +612,9 @@ if (typeof document !== 'undefined') {
         document.activeElement.blur();
       }
       workbench.applyMutation({
-        patch: { grossMonthlyOre: 3164000 },
+        patch: { grossMonthlyOre: 3232000 },
         clearFieldDrafts: ['grossMonthlyOre'],
-        mergeKey: 'set-cap-31640'
+        mergeKey: 'set-cap-32320'
       });
     };
   }

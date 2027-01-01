@@ -1,6 +1,6 @@
 'use strict';
 
-// Single-source-of-truth adapter delegating all Denmark A-kasse Dagpenge (2026)
+// Single-source-of-truth adapter delegating all Denmark A-kasse Dagpenge (2027 active; 2026 historical)
 // STAR / borger.dk exact DKK øre & hundredths-of-hour BigInt calculations
 // to calculator-kit + descriptor.
 const DkDagpengeCalc = (() => {
@@ -17,7 +17,7 @@ if (!CK || !DESCRIPTOR) {
 }
 
 const kitEngine = CK.createCalculatorEngine(DESCRIPTOR);
-const DK_PARAMS = DESCRIPTOR.params.dk2026;
+const DK_PARAMS = DESCRIPTOR.params.dk2027;
 
 const LAW_META = Object.freeze({
   region: 'DK',

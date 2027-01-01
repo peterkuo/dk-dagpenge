@@ -42,7 +42,7 @@ test('manual update instructions require a visible update control and DK data-re
   const page = read('index.html');
   assert.match(page, /<html\b[^>]*\blang="da"[^>]*\bdata-region="DK"/);
   assert.doesNotMatch(page, /class="compare-bars"[^>]*aria-hidden="true"/);
-  assert.match(page, /id="traceRuleVal">dk-dagpenge-2026<\/code>/);
+  assert.match(page, /id="traceRuleVal">dk-dagpenge-2027<\/code>/);
   assert.match(page, /id="update"[^>]*hidden[^>]*>[^<]*<\/button>\s*<p data-text="browserUpdates"/);
   assert.match(read('style.css'), /#update\[hidden\]\s*\{\s*display:\s*none/);
   assert.match(page, /id="offline"[\s\S]*?<\/a>\s*<p data-text="downloadHelp"/);
@@ -62,13 +62,15 @@ test('(A) class DK-National region UI: bilingual [da, en] locales, complete labe
   assert.equal(detectLanguage(['zh-TW']), 'da');
 });
 
-test('2026 Denmark STAR Dagpenge: loop ALL independent-hand-calculation Oracles in tools/oracles/index.json', () => {
+test('2027 active + 2026 historical Denmark STAR Dagpenge: loop ALL independent-hand-calculation Oracles in tools/oracles/index.json', () => {
   const oracleDoc = JSON.parse(read('tools/oracles/index.json'));
-  assert.ok(Array.isArray(oracleDoc.cases) && oracleDoc.cases.length >= 18, 'Need at least 18 independent Oracles');
+  assert.ok(Array.isArray(oracleDoc.cases) && oracleDoc.cases.length >= 30, 'Need at least 30 independent Oracles across 2027 + 2026');
   for (const c of oracleDoc.cases) {
     assert.equal(c.origin, 'independent-hand-calculation', c.id);
-    const res = computeDkDagpenge(c.input, { evaluationDate: '2026-12-30' });
+    const evalDate = c.evaluationDate || (c.ruleVersion === 'dk-dagpenge-2026' ? '2026-03-01' : '2027-01-01');
+    const res = computeDkDagpenge(c.input, { evaluationDate: evalDate });
     assert.equal(res.ok, true, `Oracle ${c.id} failed evaluation: ${res.reason}`);
+    assert.equal(res.snapshot.ruleSetId, c.ruleVersion, `${c.id}.ruleVersion`);
     for (const [k, expectedVal] of Object.entries(c.expected)) {
       const actual = res[k];
       if (typeof expectedVal === 'boolean') {
@@ -169,22 +171,40 @@ test('strict API validation rejects malformed inputs, strings on *Ore/*Hund, con
   }
 });
 
-test('LAW_META statutory metadata and reviewDue boundary in Europe/Copenhagen', () => {
+test('LAW_META statutory metadata, 2026/2027 ruleset boundaries, Jan 31/Feb 1 continuity, and reviewDue in Europe/Copenhagen', () => {
   assert.equal(LAW_META.region, 'DK');
   assert.equal(LAW_META.jurisdiction, 'DK-National');
-  assert.equal(LAW_META.taxYear, 2026);
-  assert.equal(LAW_META.effectiveFrom, '2026-01-01');
-  assert.equal(LAW_META.effectiveTo, '2026-12-31');
-  assert.equal(LAW_META.reviewDue, '2027-01-01');
+  assert.equal(LAW_META.taxYear, 2027);
+  assert.equal(LAW_META.effectiveFrom, '2027-01-01');
+  assert.equal(LAW_META.effectiveTo, '2027-12-31');
+  assert.equal(LAW_META.reviewDue, '2028-01-01');
   assert.equal(LAW_META.timeZone, 'Europe/Copenhagen');
 
-  assert.equal(computeDkDagpenge({ evaluationDate: '2026-01-01' }).ok, true);
-  const beforeEff = computeDkDagpenge({ evaluationDate: '2025-12-31' });
-  assert.equal(beforeEff.ok, false);
-  assert.equal(beforeEff.status, 'notApplicable');
+  // Historical 2026 (including Jan 31 / Feb 1 BEK 38-39 administrative switch)
+  for (const d of ['2026-01-01', '2026-01-31', '2026-02-01', '2026-12-31']) {
+    const r = computeDkDagpenge({ evaluationDate: d });
+    assert.equal(r.ok, true, d);
+    assert.equal(r.snapshot.ruleSetId, 'dk-dagpenge-2026', d);
+    assert.equal(r.tier1MonthlyOre, 2619800, d);
+    assert.equal(r.ordinaryMonthlyOre, 2204100, d);
+  }
+  // Active 2027
+  for (const d of ['2027-01-01', '2027-01-31', '2027-02-01', '2027-12-31']) {
+    const r = computeDkDagpenge({ evaluationDate: d });
+    assert.equal(r.ok, true, d);
+    assert.equal(r.snapshot.ruleSetId, 'dk-dagpenge-2027', d);
+    assert.equal(r.tier1MonthlyOre, 2676100, d);
+    assert.equal(r.ordinaryMonthlyOre, 2251500, d);
+  }
+  // Adjacent years rejected
+  for (const d of ['2025-12-31', '2028-01-01']) {
+    const r = computeDkDagpenge({ evaluationDate: d });
+    assert.equal(r.ok, false, d);
+    assert.equal(r.status, 'notApplicable', d);
+  }
 
-  // 2027-01-01 00:00:00 CET (UTC+1) = 2026-12-31T23:00:00Z
-  const dueDayCph = new Date('2026-12-31T23:00:00Z');
+  // 2028-01-01 00:00:00 CET (UTC+1) = 2027-12-31T23:00:00Z
+  const dueDayCph = new Date('2027-12-31T23:00:00Z');
   assert.equal(isLawReviewDue(new Date(+dueDayCph - 1)), false);
   assert.equal(isLawReviewDue(dueDayCph), true);
 });

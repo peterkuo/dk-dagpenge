@@ -17,3 +17,14 @@
 - ç¡¬é˜²ç·šé©—è­‰ï¼ˆ`upgrade-fleet`ã€`test-profile`ã€`stability-lint --strict`ã€`stability-smoke`ã€`verify.mjs`ï¼‰èˆ‡ Chrome CDP å››å¼µæˆªåœ–å¾…è·‘å®Œè£œè¨˜æ–¼äº¤ä»˜æ‘˜è¦ã€‚
 
 - **Codex ¿W¥ß½Æ¼f¡]R4¡^**¡G**PASS¡]96/100¡A0 P0 / 0 P1¡^**¡Asession `01a2c64d-a55a-7a50-bdb0-22d422a417e4`¡A22/22 Oracles¡B22/22 verify¡B60 ²Õ«Dªk formatter ¥þ³¡©ß¿ù¡]STAR 2026 22,041/26,198 DKK + ¡±17 ¹ê»Ú 481 ¤p®É¥[µ¹ + ¡±48 30 ¶g§¡¤Ã¤u§@¦ôºâ¡^¡A«Ý GH µo¥¬­û³æ½u«Ø­Ü¤W¬[¡C
+
+
+## 2027-01-01 MAINT-0101 Local Remediation (v003 -> v004, Inbox #666)
+- **Status**: Local remediation complete; **NOT pushed / NOT published**; ready for Codex ThinkTank-2 / Maintenance Control / Independent Verification Center re-verification.
+- **Statutory Sources Verified (R274 R0-VERIFIED)**: STAR VEJ nr. 10348 af 01/12/2026 (2027 active: 22,515 / 26,761 DKK, indkomstkrav 294,948 / 589,896 DKK, monthly cap 24,579 DKK), STAR VEJ nr. 10230 af 09/12/2025 (2026 historical preserved: 22,041 / 26,198 DKK, 286,632 / 573,264 DKK), BEK nr. 38 & 39 af 12/01/2026 (Jan 31 / Feb 1 administrative switch verified; annual rates apply from Jan 1), and borger.dk.
+- **Fixes Applied**:
+  1. Added `dk-dagpenge-2027` (2027-01-01 to 2027-12-31, reviewDue 2028-01-01) alongside preserved `dk-dagpenge-2026` (2026-01-01 to 2026-12-31).
+  2. Fixed BEK 38 Â§Â§17-18 `tillagEligible` gate (rawIndividualDkk > stdMaxMonthlyDkk) so zero enhanced hours are consumed when calculated rate <= ordinary max or payout is blocked/zero.
+  3. Fixed part-time insured exclusion cap copy in descriptor.json and locales.js (2026: 17,465, 2027: 17,841; removed erroneous 17,463).
+  4. Upgraded docs/LAW-SPEC.md from DRAFT to R0-VERIFIED, expanded tools/oracles/index.json to 36 independent hand-calculated cases (2027 + 2026), recompiled calculator-kit, rebuilt offline.html, bumped v003 -> v004.
+- **Local Gates Passed**: check-law-spec --require-r0-verified (PASS), node --test tools/verify.mjs (22/22 PASS), verify-calc-app.mjs dk-dagpenge (PASS, 36 oracles, 13 R230 probes), stability-lint --strict (0 errors, 0 warnings), stability-smoke (8/8 gates PASS).

@@ -3,6 +3,366 @@
   "appId": "dk-dagpenge",
   "cases": [
     {
+      "id": "DK-DP-2027-01-DEFAULT-35000-6M-MAX-TILLAG",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "STAR-VEJ-10348-2027-22515-tillag-4246-max-26761"
+      ],
+      "input": {
+        "grossMonthlyDkk": "35000.00",
+        "income3yDkk": "600000.00",
+        "membershipYears": "5",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "6",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": true,
+        "ordinaryMonthlyOre": "2251500",
+        "supplementMonthlyOre": "424600",
+        "tier1MonthlyOre": "2676100",
+        "tier1HourlyOre": "16691",
+        "ordinaryHourlyOre": "14043",
+        "payableHoursHund": "16033",
+        "tier1PayableMonthlyOre": "2676100",
+        "ordinaryPayableMonthlyOre": "2251500",
+        "tier1Months": "3",
+        "tier2Months": "3",
+        "totalBenefitOre": "14782800",
+        "totalTillagGainOre": "1273800",
+        "avgMonthlyPayableOre": "2463800",
+        "atStdCap": true,
+        "atCombinedCap": true
+      },
+      "derivation": [
+        "2027 VEJ 10348: 35,000 * 0.828 = 28,980 -> capped at 26,761 kr./mo (22,515 + 4,246) for months 1-3 and 22,515 kr./mo for months 4-6. 6-mo total = 3*26,761 + 3*22,515 = 147,828 kr. (+12,738 kr. supplement). Hourly: 26,761/160.33 = 166.91 kr./h, 22,515/160.33 = 140.43 kr./h."
+      ]
+    },
+    {
+      "id": "DK-DP-2027-02-EXACT-TILLAG-CAP-32320",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "STAR-VEJ-10348-2027-tillag-threshold-32320"
+      ],
+      "input": {
+        "grossMonthlyDkk": "32320.00",
+        "income3yDkk": "589896.00",
+        "membershipYears": "4",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "3",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": true,
+        "ordinaryMonthlyOre": "2251500",
+        "supplementMonthlyOre": "424600",
+        "tier1MonthlyOre": "2676100",
+        "totalBenefitOre": "8028300",
+        "atCombinedCap": true
+      },
+      "derivation": [
+        "2027: 32,320 * 0.828 = 26,760.96 -> HALF_UP = 26,761 kr./mo (exact threshold for full +4,246 kr. beskæftigelsestillæg). 3 months = 80,283 kr."
+      ]
+    },
+    {
+      "id": "DK-DP-2027-03-ONE-DKK-BELOW-TILLAG-CAP-32319",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "STAR-VEJ-10348-2027-tillag-threshold-32320"
+      ],
+      "input": {
+        "grossMonthlyDkk": "32319.00",
+        "income3yDkk": "589896.00",
+        "membershipYears": "4",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "3",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": true,
+        "ordinaryMonthlyOre": "2251500",
+        "supplementMonthlyOre": "424500",
+        "tier1MonthlyOre": "2676000",
+        "totalBenefitOre": "8028000",
+        "atStdCap": true,
+        "atCombinedCap": false
+      },
+      "derivation": [
+        "2027: 32,319 * 0.828 = 26,760.132 -> HALF_UP = 26,760 kr./mo (+4,245 kr. supplement, 1 kr. below cap)."
+      ]
+    },
+    {
+      "id": "DK-DP-2027-04-EXACT-STD-CAP-27192-NO-TILLAG",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "STAR-VEJ-10348-2027-std-cap-22515",
+        "BEK-38-s17-s18"
+      ],
+      "input": {
+        "grossMonthlyDkk": "27192.00",
+        "income3yDkk": "600000.00",
+        "membershipYears": "5",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "4",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": false,
+        "ordinaryMonthlyOre": "2251500",
+        "supplementMonthlyOre": "0",
+        "tier1MonthlyOre": "2251500",
+        "supplementHoursHund": "0",
+        "ordinaryHoursHund": "64132",
+        "atStdCap": true,
+        "atCombinedCap": false
+      },
+      "derivation": [
+        "2027: 27,192 * 0.828 = 22,514.976 -> HALF_UP = 22,515 kr./mo (equals ordinary cap; does not strictly exceed 22,515 -> tillagEligible = false, 0 enhanced hours consumed)."
+      ]
+    },
+    {
+      "id": "DK-DP-2027-05-ONE-DKK-ABOVE-STD-CAP-27193",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "STAR-VEJ-10348-2027-std-cap-22515",
+        "BEK-38-s17-s18"
+      ],
+      "input": {
+        "grossMonthlyDkk": "27193.00",
+        "income3yDkk": "600000.00",
+        "membershipYears": "5",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "4",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": true,
+        "ordinaryMonthlyOre": "2251500",
+        "supplementMonthlyOre": "100",
+        "tier1MonthlyOre": "2251600",
+        "supplementHoursHund": "48100",
+        "ordinaryHoursHund": "16032",
+        "atStdCap": true,
+        "atCombinedCap": false
+      },
+      "derivation": [
+        "2027: 27,193 * 0.828 = 22,515.804 -> HALF_UP = 22,516 kr./mo (> 22,515 -> tillagEligible = true, +1 kr./mo supplement, 481.00 enhanced hours + 160.32 ordinary hours)."
+      ]
+    },
+    {
+      "id": "DK-DP-2027-06-NON-CONSUMPTION-25000-4M",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "BEK-38-s17-2-3-s18-non-consumption"
+      ],
+      "input": {
+        "grossMonthlyDkk": "25000.00",
+        "income3yDkk": "600000.00",
+        "membershipYears": "5",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "4",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": false,
+        "ordinaryMonthlyOre": "2070000",
+        "supplementMonthlyOre": "0",
+        "tier1MonthlyOre": "2070000",
+        "supplementHoursHund": "0",
+        "ordinaryHoursHund": "64132",
+        "totalBenefitOre": "8280000"
+      },
+      "derivation": [
+        "BEK 38 §§17(2)(3) & 18: 25,000 * 0.828 = 20,700 kr./mo <= 22,515 -> tillagEligible = false, 0 enhanced hours consumed, all 641.32 h are ordinary hours; 4-mo total = 82,800 kr."
+      ]
+    },
+    {
+      "id": "DK-DP-2027-07-INDKOMSTKRAV-294948-AND-589896",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "STAR-VEJ-10348-2027-indkomstkrav-294948-589896"
+      ],
+      "input": {
+        "grossMonthlyDkk": "35000.00",
+        "income3yDkk": "294948.00",
+        "membershipYears": "1",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "6",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "incomeStdMet": true,
+        "incomeTillagMet": false,
+        "tillagEligible": false,
+        "ordinaryMonthlyOre": "2251500",
+        "supplementMonthlyOre": "0",
+        "totalBenefitOre": "13509000"
+      },
+      "derivation": [
+        "2027 exact ordinary indkomstkrav 294,948 kr. & 1 yr membership -> ordinary max 22,515 kr./mo * 6 = 135,090 kr."
+      ]
+    },
+    {
+      "id": "DK-DP-2027-08-SUPPLERENDE-80H-6M",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "STAR-VEJ-10348-2027-supplerende-80h"
+      ],
+      "input": {
+        "grossMonthlyDkk": "35000.00",
+        "income3yDkk": "600000.00",
+        "membershipYears": "5",
+        "workedHoursMonth": "80.00",
+        "plannedMonths": "6",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "isPartTime": true,
+        "meetsMinPayoutRule": true,
+        "minPayoutBlocked": false,
+        "payableHoursHund": "8033",
+        "tier1PayableMonthlyOre": "1340800",
+        "ordinaryPayableMonthlyOre": "1128100",
+        "supplementPayableMonthlyOre": "212700",
+        "totalPayableHoursHund": "48198",
+        "supplementHoursHund": "48100",
+        "ordinaryHoursHund": "98",
+        "totalBenefitOre": "8042200",
+        "totalTillagGainOre": "1273800"
+      },
+      "derivation": [
+        "2027: 6 * 80.33 = 481.98 h (481.00 h at 26,761 + 0.98 h at 22,515) -> round((48100*26761 + 98*22515)/16033) = 80,422 kr. (+12,738 kr. supplement)."
+      ]
+    },
+    {
+      "id": "DK-DP-2027-09-MIN-RULE-14-80H-AND-BLOCKED",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "BEK-39-s5-mindsteudbetaling-14-80h"
+      ],
+      "input": {
+        "grossMonthlyDkk": "35000.00",
+        "income3yDkk": "600000.00",
+        "membershipYears": "5",
+        "workedHoursMonth": "145.53",
+        "plannedMonths": "3",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "meetsMinPayoutRule": true,
+        "minPayoutBlocked": false,
+        "payableHoursHund": "1480",
+        "tier1PayableMonthlyOre": "247000",
+        "totalBenefitOre": "741100"
+      },
+      "derivation": [
+        "2027: 160.33 - 145.53 = 14.80 h/mo (exact minimum met) -> round(26,761 * 1480 / 16033) = 2,470 kr./mo; 3 mo (44.40 h) = round(26,761 * 4440 / 16033) = 7,411 kr."
+      ]
+    },
+    {
+      "id": "DK-DP-2027-10-FULL-24M-QUOTA-3848H",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "STAR-VEJ-10348-2027-quota-3848h"
+      ],
+      "input": {
+        "grossMonthlyDkk": "35000.00",
+        "income3yDkk": "600000.00",
+        "membershipYears": "6",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "24",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": true,
+        "tier1Months": "3",
+        "tier2Months": "21",
+        "tier1TotalOre": "8028500",
+        "tier2TotalOre": "47281400",
+        "totalBenefitOre": "55309800",
+        "totalTillagGainOre": "1273800",
+        "totalPayableHoursHund": "384792",
+        "supplementHoursHund": "48100",
+        "ordinaryHoursHund": "336692"
+      },
+      "derivation": [
+        "2027 24-mo (3,847.92 h): 481.00 h at 26,761 + 3,366.92 h at 22,515 -> round((48100*26761 + 336692*22515)/16033) = 553,098 kr. (+12,738 kr. supplement)."
+      ]
+    },
+    {
+      "id": "DK-DP-2027-11-SUPPLERENDE-30W-CAP-24M",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2027",
+      "evaluationDate": "2027-01-01",
+      "sourceRefs": [
+        "STAR-VEJ-10348-2027-supplerende-30w-cap"
+      ],
+      "input": {
+        "grossMonthlyDkk": "35000.00",
+        "income3yDkk": "600000.00",
+        "membershipYears": "5",
+        "workedHoursMonth": "80.00",
+        "plannedMonths": "24",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": true,
+        "isPartTime": true,
+        "isSupplerende30WeekCapped": true,
+        "payableHoursHund": "8033",
+        "totalPayableHoursHund": "55613",
+        "supplementHoursHund": "48100",
+        "ordinaryHoursHund": "7513",
+        "totalBenefitOre": "9083500",
+        "totalTillagGainOre": "1273800"
+      },
+      "derivation": [
+        "2027 30-week supplerende cap: 556.13 h (481.00 h at 26,761 + 75.13 h at 22,515) -> round((48100*26761 + 7513*22515)/16033) = 90,835 kr. (+12,738 kr. supplement)."
+      ]
+    },
+    {
       "id": "DK-DP-01-DEFAULT-35000-6M-MAX-TILLAG",
       "kind": "official",
       "origin": "independent-hand-calculation",
@@ -39,7 +399,8 @@
       },
       "derivation": [
         "35,000 * 0.828 = 28,980 -> capped at 26,198 kr./mo (22,041 + 4,157) for months 1-3 and 22,041 kr./mo for months 4-6. 6-mo total = 3*26,198 + 3*22,041 = 144,717 kr. (+12,471 kr. supplement). Hourly: 26,198/160.33 = 163.40 kr./h, 22,041/160.33 = 137.47 kr./h."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-02-EXACT-TILLAG-CAP-31640",
@@ -68,7 +429,8 @@
       },
       "derivation": [
         "31,640 * 0.828 = 26,197.92 -> HALF_UP = 26,198 kr./mo (exact STAR threshold for full +4,157 kr. beskæftigelsestillæg). 3 months = 78,594 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-03-ONE-DKK-BELOW-TILLAG-CAP-31639",
@@ -98,7 +460,8 @@
       },
       "derivation": [
         "31,639 * 0.828 = 26,197.092 -> HALF_UP = 26,197 kr./mo (+4,156 kr. supplement, 1 kr. below cap)."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-04-PARTIAL-TILLAG-29000",
@@ -127,7 +490,8 @@
       },
       "derivation": [
         "29,000 * 0.828 = 24,012 kr./mo -> ordinary 22,041 + partial supplement 1,971 kr./mo. 6-mo total = 3*24,012 + 3*22,041 = 138,159 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-05-EXACT-STD-CAP-26619",
@@ -147,16 +511,18 @@
       },
       "expected": {
         "eligible": true,
-        "tillagEligible": true,
+        "tillagEligible": false,
         "ordinaryMonthlyOre": "2204100",
         "supplementMonthlyOre": "0",
         "tier1MonthlyOre": "2204100",
         "atStdCap": true,
-        "atCombinedCap": false
+        "atCombinedCap": false,
+        "supplementHoursHund": "0"
       },
       "derivation": [
-        "26,619 * 0.828 = 22,040.532 -> HALF_UP = 22,041 kr./mo (reaches standard cap with 0 kr. excess for beskæftigelsestillæg)."
-      ]
+        "26,619 * 0.828 = 22,040.532 -> HALF_UP = 22,041 kr./mo (equals ordinary cap; under BEK 38 §§17-18 does not strictly exceed 22,041, so tillagEligible = false and 0 enhanced hours consumed)."
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-06-ONE-DKK-BELOW-STD-CAP-26618",
@@ -183,7 +549,8 @@
       },
       "derivation": [
         "26,618 * 0.828 = 22,039.704 -> HALF_UP = 22,040 kr./mo (1 kr. below standard max cap)."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-07-LOW-SALARY-20000",
@@ -212,7 +579,8 @@
       },
       "derivation": [
         "20,000 * 0.92 * 0.90 = 16,560 kr./mo (82.80% of gross). Hourly: 16,560/160.33 = 103.29 kr./h. 12 months = 198,720 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-08-FULL-24M-QUOTA-3848H",
@@ -246,7 +614,8 @@
       },
       "derivation": [
         "Full 24-month projection against 3,848 h 2-year quota (24*160.33 = 3,847.92 h + 0.08 h remainder): 481.00 h at 26,198 + 3,366.92 h at 22,041 -> round((48100*26198 + 336692*22041)/16033) = 541,455 kr. (+12,471 kr. supplement)."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-09-STD-ONLY-3Y-MEMBERSHIP",
@@ -275,7 +644,8 @@
       },
       "derivation": [
         "3 years A-kasse membership (< 4-year gate) -> standard dagpenge only: 6 * 22,041 = 132,246 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-10-STD-ONLY-INCOME-573263",
@@ -303,7 +673,8 @@
       },
       "derivation": [
         "573,263 kr. 3-yr income (1 kr. short of 573,264 kr. double indkomstkrav) -> standard dagpenge only (22,041 kr./mo)."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-11-EXACT-STD-ELIGIBILITY-286632-1Y",
@@ -331,7 +702,8 @@
       },
       "derivation": [
         "Exact 1-year membership and 286,632 kr. 3-yr income qualifies for standard dagpenge: 6 * 22,041 = 132,246 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-12-INELIGIBLE-INCOME-286631",
@@ -358,7 +730,8 @@
       },
       "derivation": [
         "286,631 kr. (1 kr. short of 286,632 kr. indkomstkrav) -> ineligible: 0 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-13-INELIGIBLE-MEMBERSHIP-0Y",
@@ -384,7 +757,8 @@
       },
       "derivation": [
         "0 years A-kasse membership (< 1-year minimum) -> ineligible: 0 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-14-INELIGIBLE-NOT-AVAILABLE",
@@ -409,7 +783,8 @@
       },
       "derivation": [
         "Not registered / available for work (rådighed = false) -> ineligible: 0 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-15-SUPPLERENDE-80H-WITH-TILLAG",
@@ -445,7 +820,8 @@
       },
       "derivation": [
         "STAR §17: 6 mo * 80.33 h/mo = 481.98 h -> first 481.00 h at 26,198/160.33 + 0.98 h at 22,041/160.33 -> round((48100*26198 + 98*22041)/16033) = 78,730 kr. (+12,471 kr. full 481 h supplement)."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-16-SUPPLERENDE-EXACT-MIN-14-80H",
@@ -476,7 +852,8 @@
       },
       "derivation": [
         "160.33 - 145.53 = 14.80 h/mo (exact minimum payout threshold met!). 3 mo = 44.40 h <= 481 h -> round(4440 * 26,198 / 16033) = 7,255 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-17-SUPPLERENDE-BLOCKED-14-79H",
@@ -508,7 +885,8 @@
       },
       "derivation": [
         "160.33 - 145.54 = 14.79 h/mo (< 14.80 h mindsteudbetalingsregel) -> payable = 0 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-18-SUPPLERENDE-FULL-WORK-160-33H",
@@ -536,7 +914,8 @@
       },
       "derivation": [
         "160.33 worked hours leaves 0.00 remaining hours -> 0 kr. payable."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-19-SHORT-CLAIM-1-MONTH",
@@ -563,7 +942,8 @@
       },
       "derivation": [
         "1 planned month falls in Tier 1 with beskæftigelsestillæg: 26,198 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-20-ZERO-SALARY-ELIGIBLE",
@@ -590,7 +970,8 @@
       },
       "derivation": [
         "0 kr. reference monthly salary -> 0 kr. individual dagpengesats, 0 bps replacement rate (no div-by-zero)."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-21-SUPPLERENDE-80H-4M-481H-STAR-S17",
@@ -621,7 +1002,8 @@
       },
       "derivation": [
         "STAR §17: 80 h/mo worked -> 80.33 h/mo payable * 4 months = 321.32 h <= 481.00 h -> ALL 4 months receive beskæftigelsestillæg: round(32132 * 26,198 / 16033) = 52,504 kr."
-      ]
+      ],
+      "evaluationDate": "2026-03-01"
     },
     {
       "id": "DK-DP-22-SUPPLERENDE-80H-24M-30W-CAP",
@@ -653,6 +1035,96 @@
       },
       "derivation": [
         "30-week statutory supplerende cap: round(8033 * 360 / 52) = 556.13 h (481.00 h at 26,198 + 75.13 h at 22,041) -> round((48100*26198 + 7513*22041)/16033) = 88,924 kr."
+      ],
+      "evaluationDate": "2026-03-01"
+    },
+    {
+      "id": "DK-DP-23-2026-JAN31-FEB01-SWITCH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2026",
+      "evaluationDate": "2026-01-31",
+      "sourceRefs": [
+        "STAR-VEJ-10230-2026-BEK-874-38-switch"
+      ],
+      "input": {
+        "grossMonthlyDkk": "35000.00",
+        "income3yDkk": "600000.00",
+        "membershipYears": "5",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "6",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": true,
+        "ordinaryMonthlyOre": "2204100",
+        "supplementMonthlyOre": "415700",
+        "tier1MonthlyOre": "2619800",
+        "totalBenefitOre": "14471700"
+      },
+      "derivation": [
+        "2026-01-31 (last day under BEK 874/875 before 2026-02-01 BEK 38/39 transition) uses 2026 VEJ 10230 rates: 26,198 / 22,041 kr., 6-mo total = 144,717 kr."
+      ]
+    },
+    {
+      "id": "DK-DP-24-2026-NON-CONSUMPTION-25000-4M",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2026",
+      "evaluationDate": "2026-03-01",
+      "sourceRefs": [
+        "BEK-38-s17-2-3-s18-non-consumption"
+      ],
+      "input": {
+        "grossMonthlyDkk": "25000.00",
+        "income3yDkk": "573264.00",
+        "membershipYears": "4",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "4",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": false,
+        "ordinaryMonthlyOre": "2070000",
+        "supplementMonthlyOre": "0",
+        "supplementHoursHund": "0",
+        "ordinaryHoursHund": "64132",
+        "totalBenefitOre": "8280000"
+      },
+      "derivation": [
+        "2026 BEK 38 §§17-18: 25,000 * 0.828 = 20,700 <= 22,041 -> tillagEligible = false, 0 enhanced hours consumed, 641.32 ordinary hours, 82,800 kr."
+      ]
+    },
+    {
+      "id": "DK-DP-25-2026-STRICT-EXCEED-26621",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "dk-dagpenge-2026",
+      "evaluationDate": "2026-03-01",
+      "sourceRefs": [
+        "BEK-38-s17-2-3-strict-exceed-22041"
+      ],
+      "input": {
+        "grossMonthlyDkk": "26621.00",
+        "income3yDkk": "573264.00",
+        "membershipYears": "4",
+        "workedHoursMonth": "0.00",
+        "plannedMonths": "4",
+        "availableForWork": true
+      },
+      "expected": {
+        "eligible": true,
+        "tillagEligible": true,
+        "ordinaryMonthlyOre": "2204100",
+        "supplementMonthlyOre": "100",
+        "tier1MonthlyOre": "2204200",
+        "supplementHoursHund": "48100",
+        "ordinaryHoursHund": "16032"
+      },
+      "derivation": [
+        "2026: 26,621 * 0.828 = 22,042.188 -> 22,042 > 22,041 -> tillagEligible = true, +1 kr./mo supplement, 481.00 enhanced hours + 160.32 ordinary hours."
       ]
     }
   ],
@@ -694,7 +1166,7 @@
         "outputId": "tier1PayableMonthlyOre",
         "valid": [
           "35000.00",
-          2619800
+          2676100
         ],
         "cases": [
           [
@@ -729,7 +1201,7 @@
         "outputId": "totalBenefitOre",
         "valid": [
           "600000.00",
-          14471700
+          14782800
         ],
         "cases": [
           [
@@ -750,7 +1222,7 @@
           ],
           [
             "400000.00",
-            13224600
+            13509000
           ]
         ]
       },
@@ -760,7 +1232,7 @@
         "outputId": "tier1PayableMonthlyOre",
         "valid": [
           "5",
-          2619800
+          2676100
         ],
         "cases": [
           [
@@ -781,7 +1253,7 @@
           ],
           [
             "2",
-            2204100
+            2251500
           ]
         ]
       },
@@ -822,7 +1294,7 @@
         "outputId": "totalBenefitOre",
         "valid": [
           "6",
-          14471700
+          14782800
         ],
         "cases": [
           [
@@ -843,60 +1315,60 @@
           ],
           [
             "3",
-            7859400
+            8028300
           ]
         ]
       }
     },
     "boundaries": {
       "indkomstkravStdGate": {
-        "basis": "DK-DP-BOUNDARY-INDKOMST-286632: 286,631 kr. -> 0 kr. (ineligible); 286,632 kr. -> 22,041 kr./mo; 400,000 kr. -> 22,041 kr./mo",
+        "basis": "DK-DP-2027-BOUNDARY-INDKOMST-294948: 294,947 kr. -> 0 kr. (ineligible); 294,948 kr. -> 22,515 kr./mo; 400,000 kr. -> 22,515 kr./mo",
         "field": "income3yDkk",
         "outputId": "ordinaryMonthlyOre",
         "before": [
           {
-            "income3yDkk": "286631.00"
+            "income3yDkk": "294947.00"
           },
           0
         ],
         "at": [
           {
-            "income3yDkk": "286632.00"
+            "income3yDkk": "294948.00"
           },
-          2204100
+          2251500
         ],
         "after": [
           {
             "income3yDkk": "400000.00"
           },
-          2204100
+          2251500
         ]
       },
       "indkomstkravTillagGate": {
-        "basis": "DK-DP-BOUNDARY-TILLAG-573264: 573,263 kr. -> 0 kr. supplement; 573,264 kr. -> +4,157 kr./mo; 600,000 kr. -> +4,157 kr./mo",
+        "basis": "DK-DP-2027-BOUNDARY-TILLAG-589896: 589,895 kr. -> 0 kr. supplement; 589,896 kr. -> +4,246 kr./mo; 600,000 kr. -> +4,246 kr./mo",
         "field": "income3yDkk",
         "outputId": "supplementMonthlyOre",
         "before": [
           {
-            "income3yDkk": "573263.00"
+            "income3yDkk": "589895.00"
           },
           0
         ],
         "at": [
           {
-            "income3yDkk": "573264.00"
+            "income3yDkk": "589896.00"
           },
-          415700
+          424600
         ],
         "after": [
           {
             "income3yDkk": "600000.00"
           },
-          415700
+          424600
         ]
       },
       "membershipStdGate": {
-        "basis": "DK-DP-BOUNDARY-MEM-1Y: 0 yrs -> 0 kr.; 1 yr -> 22,041 kr./mo; 3 yrs -> 22,041 kr./mo",
+        "basis": "DK-DP-2027-BOUNDARY-MEM-1Y: 0 yrs -> 0 kr.; 1 yr -> 22,515 kr./mo; 3 yrs -> 22,515 kr./mo",
         "field": "membershipYears",
         "outputId": "ordinaryMonthlyOre",
         "before": [
@@ -909,17 +1381,17 @@
           {
             "membershipYears": "1"
           },
-          2204100
+          2251500
         ],
         "after": [
           {
             "membershipYears": "3"
           },
-          2204100
+          2251500
         ]
       },
       "membershipTillagGate": {
-        "basis": "DK-DP-BOUNDARY-MEM-4Y: 3 yrs -> 0 kr. supplement; 4 yrs -> +4,157 kr./mo; 5 yrs -> +4,157 kr./mo",
+        "basis": "DK-DP-2027-BOUNDARY-MEM-4Y: 3 yrs -> 0 kr. supplement; 4 yrs -> +4,246 kr./mo; 5 yrs -> +4,246 kr./mo",
         "field": "membershipYears",
         "outputId": "supplementMonthlyOre",
         "before": [
@@ -932,76 +1404,76 @@
           {
             "membershipYears": "4"
           },
-          415700
+          424600
         ],
         "after": [
           {
             "membershipYears": "5"
           },
-          415700
+          424600
         ]
       },
       "stdCapThreshold": {
-        "basis": "DK-DP-BOUNDARY-STD-CAP: 26,618 kr. -> 22,040 kr.; 26,619 kr. -> 22,041 kr. cap; 35,000 kr. -> 22,041 kr. cap",
+        "basis": "DK-DP-2027-BOUNDARY-STD-CAP: 27,191 kr. -> 22,514 kr.; 27,192 kr. -> 22,515 kr. cap; 35,000 kr. -> 22,515 kr. cap",
         "field": "grossMonthlyDkk",
         "outputId": "ordinaryMonthlyOre",
         "before": [
           {
-            "grossMonthlyDkk": "26618.00"
+            "grossMonthlyDkk": "27191.00"
           },
-          2204000
+          2251400
         ],
         "at": [
           {
-            "grossMonthlyDkk": "26619.00"
+            "grossMonthlyDkk": "27192.00"
           },
-          2204100
+          2251500
         ],
         "after": [
           {
             "grossMonthlyDkk": "35000.00"
           },
-          2204100
+          2251500
         ]
       },
       "tillagCapThreshold": {
-        "basis": "DK-DP-BOUNDARY-TILLAG-CAP: 31,639 kr. -> 26,197 kr.; 31,640 kr. -> 26,198 kr. cap; 40,000 kr. -> 26,198 kr. cap",
+        "basis": "DK-DP-2027-BOUNDARY-TILLAG-CAP: 32,319 kr. -> 26,760 kr.; 32,320 kr. -> 26,761 kr. cap; 40,000 kr. -> 26,761 kr. cap",
         "field": "grossMonthlyDkk",
         "outputId": "tier1MonthlyOre",
         "before": [
           {
-            "grossMonthlyDkk": "31639.00"
+            "grossMonthlyDkk": "32319.00"
           },
-          2619700
+          2676000
         ],
         "at": [
           {
-            "grossMonthlyDkk": "31640.00"
+            "grossMonthlyDkk": "32320.00"
           },
-          2619800
+          2676100
         ],
         "after": [
           {
             "grossMonthlyDkk": "40000.00"
           },
-          2619800
+          2676100
         ]
       },
       "minPayout1480Rule": {
-        "basis": "DK-DP-BOUNDARY-MIN-14-80H: 145.52 h worked -> 2,420 kr.; 145.53 h (exact 14.80 h left) -> 2,418 kr.; 145.54 h (14.79 h left) -> 0 kr.",
+        "basis": "DK-DP-2027-BOUNDARY-MIN-14-80H: 145.52 h worked -> 2,472 kr.; 145.53 h (exact 14.80 h left) -> 2,470 kr.; 145.54 h (14.79 h left) -> 0 kr.",
         "field": "workedHoursMonth",
         "outputId": "tier1PayableMonthlyOre",
         "before": [
           {
             "workedHoursMonth": "145.52"
           },
-          242000
+          247200
         ],
         "at": [
           {
             "workedHoursMonth": "145.53"
           },
-          241800
+          247000
         ],
         "after": [
           {

@@ -15,30 +15,36 @@
   "LAW_META": {
     "region": "DK",
     "jurisdiction": "DK-National",
-    "taxYear": 2026,
-    "effectiveFrom": "2026-01-01",
-    "effectiveTo": "2026-12-31",
-    "reviewDue": "2027-01-01",
-    "authority": "Styrelsen for Arbejdsmarked og Rekruttering (STAR) / borger.dk — Bekendtgørelse om beregning af dagpengesatsen (2026)",
-    "officialUrl": "https://www.borger.dk/arbejde-dagpenge-ferie/Dagpenge-kontanthjaelp-og-sygedagpenge/Dagpenge",
-    "checkedAt": "2026-12-30",
+    "taxYear": 2027,
+    "effectiveFrom": "2027-01-01",
+    "effectiveTo": "2027-12-31",
+    "reviewDue": "2028-01-01",
+    "authority": "Styrelsen for Arbejdsmarked og Rekruttering (STAR) / Retsinformation — VEJ nr. 10348 af 01/12/2026 & BEK nr. 38 af 12/01/2026 (2027 active; 2026 preserved)",
+    "officialUrl": "https://www.retsinformation.dk/eli/retsinfo/2026/10348/pdf",
+    "checkedAt": "2027-01-01",
     "timeZone": "Europe/Copenhagen",
     "sources": [
-      "Styrelsen for Arbejdsmarked og Rekruttering (STAR) & borger.dk — 2026 Dagpengesatser for fuldtidsforsikrede lønmodtagere: Almindelig maksimal dagpengesats er 22.041 kr./md før skat (160,33 timer/md ≈ 137,47 kr./time). Individuel sats beregnes som 90 % af tidligere arbejdsindkomst efter fradrag af 8 % AM-bidrag (brutto × 0,92 × 0,90 = brutto × 0,828), afrundet til nærmeste hele krone og begrænset af maks-satsen (nås ved ca. 26.619–26.620 kr./md).",
-      "STAR 2026 Beskæftigelsestillæg (de første 3 måneder / 481 timer): Op til +4.157 kr./md ekstra, svarende til en samlet maksimal dagpengesats på 26.198 kr./md før skat (163,40 kr./time). Kræver uafbrudt A-kasse-medlemskab i mindst 4 år samt opfyldelse af det skærpede beskæftigelseskrav (2 × indkomstkrav = 573.264 kr. over 3 år med maks. 23.886 kr./md medregnet, eller 3.848 arbejdstimer) og hidtidig løn over almindelig maks-sats (fuldt tillæg nås ved 31.640 kr./md).",
-      "STAR 2026 Indkomstkrav & Dagpengeperiode: Ret til dagpenge som fuldtidsforsikret kræver mindst 1 års uafbrudt A-kasse-medlemskab og et indkomstkrav på mindst 286.632 kr. inden for de seneste 3 år (maks. 23.886 kr./md kan medregnes). Dagpengeperioden udgør 3.848 timer (24 måneder / 2 år) inden for en 3-årig referenceperiode (første 481 timer med eventuelt beskæftigelsestillæg, resterende 3.367 timer på almindelig sats).",
-      "STAR 2026 Supplerende dagpenge & Mindsteudbetalingsregel: Ved deltidsarbejde fradrages arbejdstimer fra 160,33 timer/md. Mindsteudbetalingsreglen kræver mindst 14,80 timers resterende dagpenge pr. måned (dvs. højst 145,53 arbejdstimer/md); ellers udbetales 0 kr. Supplerende dagpenge er tidsbegrænset til 30 uger inden for 104 uger. Dagpenge er skattepligtig A-indkomst (A-skat efter skattekort; der betales ikke 8 % AM-bidrag af dagpenge)."
+      "STAR VEJ nr. 10348 af 01/12/2026 & borger.dk — 2027 Dagpengesatser for fuldtidsforsikrede lønmodtagere: Almindelig maksimal dagpengesats er 22.515 kr./md før skat (160,33 timer/md ≈ 140,43 kr./time). Individuel sats beregnes som 90 % af tidligere arbejdsindkomst efter fradrag af 8 % AM-bidrag (brutto × 0,92 × 0,90 = brutto × 0,828), afrundet til nærmeste hele krone (BEK nr. 38 §9(4)) og begrænset af maks-satsen (nås ved 27.192 kr./md).",
+      "STAR 2027 Beskæftigelsestillæg (de første 3 måneder / 481 timer, BEK nr. 38 §§17–18): Op til +4.246 kr./md ekstra, svarende til en samlet maksimal dagpengesats på 26.761 kr./md før skat (166,91 kr./time). Kræver uafbrudt A-kasse-medlemskab i mindst 4 år, dobbelt indkomstkrav (589.896 kr. over 3 år med maks. 24.579 kr./md medregnet) samt beregnet sats strengt over almindelig maks-sats (≥ 27.193 kr./md; fuldt tillæg nås ved 32.320 kr./md). Hvis beregnet sats ≤ 22.515 kr., udløses intet tillæg og 0 af de 481 timer forbruges.",
+      "STAR 2027 Indkomstkrav & Dagpengeperiode: Ret til dagpenge som fuldtidsforsikret kræver mindst 1 års uafbrudt A-kasse-medlemskab og et indkomstkrav på mindst 294.948 kr. inden for de seneste 3 år (maks. 24.579 kr./md kan medregnes). Dagpengeperioden udgør 3.848 timer (24 måneder / 2 år) inden for en 3-årig referenceperiode (første 481 timer med eventuelt beskæftigelsestillæg, resterende 3.367 timer på almindelig sats). 2026-satser (VEJ nr. 10230: 22.041 / 26.198 kr., 286.632 / 573.264 kr.) er bevaret for historiske datoer i 2026.",
+      "STAR Supplerende dagpenge & Mindsteudbetalingsregel (BEK nr. 39 §§2, 5): Ved deltidsarbejde fradrages arbejdstimer fra 160,33 timer/md. Mindsteudbetalingsreglen kræver mindst 14,80 timers resterende dagpenge pr. måned (dvs. højst 145,53 arbejdstimer/md); ellers udbetales 0 kr. og 0 tillægstimer forbruges. Supplerende dagpenge er tidsbegrænset til 30 uger inden for 104 uger. Dagpenge er skattepligtig A-indkomst (A-skat efter skattekort; 0 % AM-bidrag)."
     ],
     "exclusions": [
-      "Vejledende lokal beregning for fuldtidsforsikrede lønmodtagere i 2026 — erstatter ikke officiel afgørelse fra din A-kasse eller STAR/borger.dk.",
-      "Omfatter ikke deltidsforsikrede (130 timer/md, maks. 14.694 kr. / 17.463 kr. med tillæg), dimittendsatser (1-årig / 1.924 timers periode; f.eks. ikke-forsørger under 30 år: 15.759 kr. første 3 md / 10.838 kr. derefter), selvstændige, feriedagpenge, karantæne ved selvforskyldt ledighed eller individuel A-skat-beregning."
+      "Vejledende lokal beregning for fuldtidsforsikrede lønmodtagere i 2027 (med 2026 historik) — erstatter ikke officiel afgørelse fra din A-kasse eller STAR/borger.dk.",
+      "Omfatter ikke deltidsforsikrede (130 timer/md; 2027 maks. 15.010 kr. / 17.841 kr. med tillæg; 2026 maks. 14.694 kr. / 17.465 kr.), dimittendsatser (1-årig / 1.924 timers periode; 2027 forsørger 18.462 kr., ikke-forsørger 16.098 kr. første 481 t / 11.071 kr. <30 år / 13.984 kr. ≥30 år), selvstændige, feriedagpenge, karantæne eller individuel A-skat-beregning."
     ],
     "assumptions": [
-      "Al penge- og timearitmetik udføres 100 % i eksakt heltal-BigInt (1 DKK = 100 øre; 1 time = 100 hundrededele, 160,33 t = 16033, 14,80 t = 1480) uden floating-point. Månedssatser afrundes til nærmeste hele krone (HALF_UP) iht. bekendtgørelse om beregning af dagpengesatsen; timesatser afrundes til nærmeste øre (2 decimaler).",
-      "Ved supplerende dagpenge beregnes månedlig udbetaling proportionalt som round(månedssats × resterende timer / 160,33), eller 0 kr. hvis resterende timer < 14,80 t. Beskæftigelsestillæg forbruges efter faktiske udbetalte dagpengetimer (første 481,00 timer, STAR §17). Loftet på 30/52 × 12 ≈ 6,92 md ved deltidsarbejde er et vejledende skøn ved jævnt ugentligt arbejde; efter STAR §48 tælles faktisk kun kalenderuger med arbejde (fx forbruger arbejde 1 uge/md kun 1 uge/md), og udløbsmåneden udbetales fuldt ud."
+      "Al penge- og timearitmetik udføres 100 % i eksakt heltal-BigInt (1 DKK = 100 øre; 1 time = 100 hundrededele, 160,33 t = 16033, 14,80 t = 1480) uden floating-point. Månedssatser afrundes til nærmeste hele krone (HALF_UP) iht. BEK nr. 38 §9(4); timesatser afrundes til nærmeste øre (2 decimaler).",
+      "Ved supplerende dagpenge beregnes månedlig udbetaling proportionalt som round(månedssats × resterende timer / 160,33), eller 0 kr. hvis resterende timer < 14,80 t. Beskæftigelsestillæg forbruges efter faktiske udbetalte dagpengetimer (første 481,00 timer, BEK nr. 38 §§17–18) og kun når beregnet sats strengt overstiger almindelig maks-sats. Loftet på 30/52 × 12 ≈ 6,92 md ved deltidsarbejde er et vejledende skøn ved jævnt ugentligt arbejde; efter §48 tælles faktisk kun kalenderuger med arbejde, og udløbsmåneden udbetales fuldt ud."
     ]
   },
   "ruleSets": [
+    {
+      "id": "dk-dagpenge-2027",
+      "from": "2027-01-01",
+      "toExclusive": "2028-01-01",
+      "paramsRef": "dk2027"
+    },
     {
       "id": "dk-dagpenge-2026",
       "from": "2026-01-01",
@@ -162,6 +168,32 @@
     }
   ],
   "params": {
+    "dk2027": {
+      "maxGrossMonthlyOre": "50000000",
+      "maxIncome3yOre": "500000000",
+      "maxMembershipYears": "50",
+      "minMembershipYearsStd": "1",
+      "minMembershipYearsTillag": "4",
+      "indkomstkravStdOre": "29494800",
+      "indkomstkravMonthlyCapOre": "2457900",
+      "indkomstkravTillagOre": "58989600",
+      "stdMaxMonthlyDkk": "22515",
+      "tillagMaxMonthlyDkk": "4246",
+      "combinedMaxMonthlyDkk": "26761",
+      "monthlyHoursHund": "16033",
+      "minPayoutHoursHund": "1480",
+      "quotaTotalHours": "3848",
+      "quotaTotalHoursHund": "384800",
+      "quotaTillagHours": "481",
+      "quotaTillagHoursHund": "48100",
+      "quotaOrdinaryHours": "3367",
+      "tillagMonths": "3",
+      "maxPlannedMonths": "24",
+      "supplerendeMaxWeeks": "30",
+      "supplerendeWindowWeeks": "104",
+      "supplerendeCapMonthsNum": "360",
+      "supplerendeCapMonthsDen": "52"
+    },
     "dk2026": {
       "maxGrossMonthlyOre": "50000000",
       "maxIncome3yOre": "500000000",
@@ -299,22 +331,6 @@
       ]
     },
     {
-      "id": "tillagConditionsMet",
-      "op": "logic.and",
-      "args": [
-        "$n.membershipTillagMet",
-        "$n.incomeTillagMet"
-      ]
-    },
-    {
-      "id": "tillagEligible",
-      "op": "logic.and",
-      "args": [
-        "$n.eligible",
-        "$n.tillagConditionsMet"
-      ]
-    },
-    {
       "id": "rawIndividualNum",
       "op": "math.mul",
       "args": [
@@ -334,6 +350,38 @@
         }
       ],
       "rounding": "HALF_UP"
+    },
+    {
+      "id": "grossExceedsStdCap",
+      "op": "logic.gt",
+      "args": [
+        "$n.rawIndividualDkk",
+        "$p.stdMaxMonthlyDkk"
+      ]
+    },
+    {
+      "id": "tillagConditionsMet",
+      "op": "logic.and",
+      "args": [
+        "$n.membershipTillagMet",
+        "$n.incomeTillagMet"
+      ]
+    },
+    {
+      "id": "tillagBaseMet",
+      "op": "logic.and",
+      "args": [
+        "$n.eligible",
+        "$n.tillagConditionsMet"
+      ]
+    },
+    {
+      "id": "tillagEligible",
+      "op": "logic.and",
+      "args": [
+        "$n.tillagBaseMet",
+        "$n.grossExceedsStdCap"
+      ]
     },
     {
       "id": "stdCappedDkk",
@@ -1282,6 +1330,17 @@
   "oracles": {
     "manifest": "tools/oracles/index.json",
     "required": [
+      "DK-DP-2027-01-DEFAULT-35000-6M-MAX-TILLAG",
+      "DK-DP-2027-02-EXACT-TILLAG-CAP-32320",
+      "DK-DP-2027-03-ONE-DKK-BELOW-TILLAG-CAP-32319",
+      "DK-DP-2027-04-EXACT-STD-CAP-27192-NO-TILLAG",
+      "DK-DP-2027-05-ONE-DKK-ABOVE-STD-CAP-27193",
+      "DK-DP-2027-06-NON-CONSUMPTION-25000-4M",
+      "DK-DP-2027-07-INDKOMSTKRAV-294948-AND-589896",
+      "DK-DP-2027-08-SUPPLERENDE-80H-6M",
+      "DK-DP-2027-09-MIN-RULE-14-80H-AND-BLOCKED",
+      "DK-DP-2027-10-FULL-24M-QUOTA-3848H",
+      "DK-DP-2027-11-SUPPLERENDE-30W-CAP-24M",
       "DK-DP-01-DEFAULT-35000-6M-MAX-TILLAG",
       "DK-DP-02-EXACT-TILLAG-CAP-31640",
       "DK-DP-03-ONE-DKK-BELOW-TILLAG-CAP-31639",
@@ -1303,7 +1362,10 @@
       "DK-DP-19-SHORT-CLAIM-1-MONTH",
       "DK-DP-20-ZERO-SALARY-ELIGIBLE",
       "DK-DP-21-SUPPLERENDE-80H-4M-481H-STAR-S17",
-      "DK-DP-22-SUPPLERENDE-80H-24M-30W-CAP"
+      "DK-DP-22-SUPPLERENDE-80H-24M-30W-CAP",
+      "DK-DP-23-2026-JAN31-FEB01-SWITCH",
+      "DK-DP-24-2026-NON-CONSUMPTION-25000-4M",
+      "DK-DP-25-2026-STRICT-EXCEED-26621"
     ]
   },
   "acceptance": {
